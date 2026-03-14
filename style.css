@@ -1,0 +1,727 @@
+/* =========================================================
+   CAMPAXIS FINAL UI ENGINE
+   Dark Mode Default • Samsung / Apple Grade
+========================================================= */
+
+/* ---------- GOOGLE SANS STYLE FONT ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---------- ROOT TOKENS ---------- */
+:root {
+  --bg-dark: #0b0f14;
+  --bg-light: #f4f7fb;
+
+  --glass-dark: rgba(255,255,255,0.08);
+  --glass-light: rgba(255,255,255,0.65);
+
+  --border-dark: rgba(255,255,255,0.15);
+  --border-light: rgba(0,0,0,0.1);
+
+  --text-dark: #e9eef5;
+  --text-light: #0b0f14;
+
+  --accent: #4da3ff;
+  --accent-soft: #6cb6ff;
+
+  --link-yellow: #ffd84d;
+
+  --radius: 18px;
+  --blur: blur(18px);
+
+  --shadow: 0 20px 50px rgba(0,0,0,0.45);
+  --transition: all 0.35s ease;
+}
+
+/* ---------- BODY ---------- */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+/* Legacy Light Mode Toggle Support (Now Default) */
+body.light-mode {
+  --bg-body: #fcfcff;
+}
+
+/* =========================================================
+   GLOBAL ELEMENTS
+========================================================= */
+
+h1, h2, h3, h4 {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.3rem; }
+
+p {
+  opacity: 0.85;
+}
+
+a {
+  color: var(--link-yellow);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+/* =========================================================
+   GLASS CARD SYSTEM
+========================================================= */
+
+.card {
+  background: var(--glass-dark);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.6s ease;
+}
+
+/* animated glass shine */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 180deg,
+    transparent,
+    rgba(255,255,255,0.12),
+    transparent
+  );
+  animation: rotateGlow 8s linear infinite;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   INPUTS & BUTTONS (FIXED RAW LOOK)
+========================================================= */
+
+input, textarea, select {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 8px 0;
+  border-radius: 14px;
+  border: 1px solid var(--border-dark);
+  background: rgba(0,0,0,0.35);
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(77,163,255,0.25);
+}
+
+button, .btn {
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: none;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.35), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+button:hover::after {
+  opacity: 1;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* link-like buttons */
+.link-btn {
+  background: transparent;
+  color: var(--link-yellow);
+  box-shadow: none;
+}
+
+/* =========================================================
+   INDEX PAGE LAYOUT
+========================================================= */
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  min-height: 100vh;
+}
+
+/* LEFT PANEL */
+.left-panel {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* LOGO */
+.logo-box {
+  text-align: center;
+}
+
+.logo {
+  width: 80px;          /* FIXED TOO-LARGE LOGO */
+  margin-bottom: 10px;
+  animation: floatLogo 4s ease-in-out infinite;
+}
+
+.logo-box h1 {
+  margin: 0;
+}
+
+.logo-box p {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* ROLE BUTTONS */
+.role-buttons .btn {
+  display: block;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* =========================================================
+   NOTICE BOARD
+========================================================= */
+.notice-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.notice-filters select {
+  width: auto;
+  min-width: 180px;
+  margin: 0;
+}
+
+.notice-board,
+#noticeBoard {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.notice-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border-left: 3px solid var(--accent);
+  border-top: 1px solid var(--glass-border);
+  border-right: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+
+.notice-card:hover {
+  border-left-color: var(--accent-2);
+  background: var(--glass-bg-hover);
+}
+
+.notice-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.notice-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.notice-card small {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.notice-card.priority-3 {
+  border-left-color: var(--danger);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+}
+/* ===== FORCE NOTICE TEXT COLOR FIX ===== */
+
+.notice-card h4,
+.notice-card p,
+.notice-card small {
+  color: var(--text-primary) !important;
+}
+
+.notice-card p {
+  color: var(--text-secondary) !important;
+}
+
+.notice-card small {
+  color: var(--text-muted) !important;
+}
+
+
+/* =========================================================
+   STUDENT / TEACHER CONTAINERS
+========================================================= */
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+/* STUDENT REGISTRATION LEFT-RIGHT */
+#studentRegisterBox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* STACK ON MOBILE */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .right-panel {
+    border-left: none;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  #studentRegisterBox {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   GENERAL USER PAGE FIXES
+========================================================= */
+
+.general-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.general-grid .card h3 {
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes floatLogo {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes rotateGlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* =========================================================
+   CAMPAXIS – PHASE 2 POLISH (ADD-ON ONLY)
+   Safe to append at END of style.css
+========================================================= */
+
+/* ===============================
+   FILTER ROWS (Student / Teacher)
+================================ */
+.filter-row,
+.notice-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+  justify-content: center;
+}
+
+.filter-row input,
+.notice-filters select {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.filter-row input:focus,
+.notice-filters select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0,198,255,0.25);
+}
+
+/* ===============================
+   BUTTONS (FILTER / ACTION)
+================================ */
+.filter-row button,
+.notice-filters button {
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(10,92,255,0.35);
+  transition: all 0.3s ease;
+}
+
+.filter-row button:hover,
+.notice-filters button:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 30px rgba(10,92,255,0.45);
+}
+
+/* ===============================
+   NOTICE BOARD DOMINANCE
+================================ */
+#noticeBoard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.notice-card {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  border-left: 5px solid var(--accent);
+  animation: fadeInUp 0.6s ease;
+}
+
+.notice-card h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.notice-card p {
+  font-size: 0.95rem;
+  color: #e5e7eb;
+  margin-bottom: 8px;
+}
+
+.notice-card small {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+/* priority glow */
+.notice-card.priority-3 {
+  border-left-color: #ff5252;
+  box-shadow: 0 0 25px rgba(255,82,82,0.4);
+}
+
+/* ===============================
+   LIST CONTAINERS (Teacher)
+================================ */
+#attendanceList,
+#activityList,
+#reportBox {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  color: #fff;
+  overflow-x: auto;
+}
+
+/* ===============================
+   STUDENT OUTPUT TEXT
+================================ */
+#attendanceOutput,
+#activityOutput,
+#marksOutput {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.35);
+  font-family: monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+/* ===============================
+   SKILL INSIGHT BOX
+================================ */
+#skillInsightBox {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(0,198,255,0.15),
+    rgba(108,124,255,0.15)
+  );
+  color: #fff;
+}
+
+/* ===============================
+   STRESS GAME – PATTERN BUTTONS
+================================ */
+.pattern-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pattern-buttons button {
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pattern-buttons button:hover {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  transform: scale(1.08);
+}
+
+/* ===============================
+   LINKS – GLOBAL VISIBILITY FIX
+================================ */
+a {
+  color: #ffd84d; /* yellow for dark glass */
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   MICRO ANIMATIONS
+================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.btn-register {
+  color: #ffd400;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-register:hover {
+  text-shadow: 0 0 10px rgba(255,212,0,0.8);
+}
+<style>
+#teacherDashboard {
+  display: block !important;
+}
+</style>
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PURE LIGHT GREEN VERSION */
+.btn-forgot-glass {
+  color: #9aff9a;            /* pure light green */
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  animation: fadeInUp 0.5s ease;
+}
+
+.btn-forgot-glass:hover {
+  text-shadow: 0 0 10px rgba(154, 255, 154, 0.9);
+}
+.data-table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+font-size:15px;
+background:white;
+}
+
+.data-table th{
+background:#f1f5f9;
+padding:12px;
+text-align:left;
+font-weight:600;
+border-bottom:2px solid #e2e8f0;
+}
+
+.data-table td{
+padding:12px;
+border-bottom:1px solid #e2e8f0;
+}
+
+.data-table tr:hover{
+background:#f8fafc;
+}
+
+.data-table input[type="checkbox"]{
+transform:scale(1.2);
+cursor:pointer;
+}
+::placeholder {
+  color: #374151;
+  opacity: 1;
+}
+
+::-webkit-input-placeholder {
+  color: #374151;
+}
+
+:-ms-input-placeholder {
+  color: #374151;
+}
+
+::-ms-input-placeholder {
+  color: #374151;
+}
+/* Make all form boxes white */
+input,
+select,
+textarea {
+  background-color: #ffffff !important;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+/* Dark readable placeholder */
+::placeholder {
+  color: #374151;
+  opacity: 1;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.15);
+}
+.notice-card{
+background:white;
+padding:20px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+margin-bottom:16px;
+}
+/* ===== Notice Board Buttons Fix ===== */
+
+.notice-card button{
+  padding:8px 16px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+  margin-right:8px;
+  transition:0.2s ease;
+}
+
+/* Edit Button */
+.notice-card button:first-child{
+  background:#10b981;
+  color:white;
+}
+
+.notice-card button:first-child:hover{
+  background:#059669;
+}
+
+/* Delete Button */
+.notice-card button:last-child{
+  background:#ef4444;
+  color:white;
+}
+
+.notice-card button:last-child:hover{
+  background:#dc2626;
+}
+
+/* Button container */
+.notice-card .flex{
+  margin-top:10px;
+}.notice-card .flex{
+  display:flex;
+  gap:10px;
+}
+input, textarea, select {
+
+    background: rgba(255,255,255,0.95);
+    color: #111827 !important;
+}
+

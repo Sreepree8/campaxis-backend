@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>CAMPAXIS – Student Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animations.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config={
+theme:{
+extend:{
+fontFamily:{sans:['Inter','system-ui','sans-serif']},
+colors:{
+vibrant:{
+blue:'#3b82f6',
+purple:'#8b5cf6',
+pink:'#ec4899'
+}
+}
+}
+}
+}
+</script>
+</head>
+
+<body class="bg-[#fcfcff] text-slate-900 min-h-screen"
+data-page="student"
+onload="checkUrgentAlerts()">
+
+<!-- BACKGROUND -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-100/50 rounded-full blur-[120px] -mr-48 -mt-48"></div>
+<div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-100/50 rounded-full blur-[120px] -ml-48 -mb-48"></div>
+</div>
+
+<header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+<a href="index.html" class="flex items-center gap-2 no-underline">
+<img src="camplogo.svg" class="w-8 h-8">
+<span class="text-xl font-black tracking-tight bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+CAMPAXIS
+</span>
+</a>
+
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-400">
+Student Portal
+</span>
+</div>
+
+<div id="studentHeaderActions"></div>
+
+</div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-12">
+
+<!-- LOGIN -->
+  <!-- LOGIN -->
+
+<section id="studentLoginBox"
+class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-purple-100 max-w-md mx-auto">
+
+<div class="text-center mb-8">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-purple-200">
+<span class="text-3xl">🎓</span>
+</div>
+
+<h2 class="text-3xl font-black tracking-tight text-slate-900">Welcome Back</h2>
+<p class="text-slate-500 font-medium mt-1">Sign in to your student dashboard</p>
+</div>
+ <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">Register Number</label>
+<input id="loginRegNo"
+class="w-full bg-slate-50 border border-slate-100 px-5 py-4 rounded-2xl mb-4"
+placeholder="Enter your ID">
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">Password</label>
+<input id="loginPassword"
+type="password"
+class="w-full bg-slate-50 border border-slate-100 px-5 py-4 rounded-2xl mb-4"
+placeholder="••••••••">
+
+<button onclick="studentLogin()"
+            class="w-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white py-4 rounded-2xl font-bold text-lg shadow-xl shadow-purple-200 hover:scale-[1.02] active:scale-95 transition-all mt-4">
+            Sign In →
+          </button>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-slate-50 flex flex-col items-center gap-3">
+          <button class="text-sm font-bold text-purple-600 hover:underline" onclick="toggleStudentRegister()">
+            New student? Create an account
+          </button>
+          <button type="button" class="text-xs font-bold text-slate-400 hover:text-slate-600"
+            onclick="resetStudentPassword()">
+            Forgot ID or Password?
+          </button>
+        </div>
+      </section>
+
+<!-- REGISTER -->
+
+<section id="studentRegisterBox"
+class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-xl mt-10 max-w-md mx-auto"
+style="display:none">
+
+<h2 class="text-2xl font-black mb-6">Registration</h2>
+
+<input id="regNo" placeholder="Register No" class="w-full mb-3 p-3 border rounded-xl">
+<input id="stuName" placeholder="Name" class="w-full mb-3 p-3 border rounded-xl">
+
+<select id="stuDept" class="w-full mb-3 p-3 border rounded-xl">
+<option value="">Department</option>
+<option value="COMPUTER">Computer</option>
+<option value="CIVIL">Civil</option>
+</select>
+
+<select id="stuSem" class="w-full mb-3 p-3 border rounded-xl">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="stuBatch" class="w-full mb-3 p-3 border rounded-xl">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<select id="stuQualification" class="w-full mb-3 p-3 border rounded-xl">
+<option value="">Qualification</option>
+<option value="SSLC">SSLC</option>
+<option value="Plus Two">Plus Two</option>
+<option value="Diploma">Diploma</option>
+<option value="UG">UG (Under Graduate)</option>
+<option value="PG">PG (Post Graduate)</option>
+<option value="Other">Other</option>
+</select>
+
+<input id="stuFather" placeholder="Father Name" class="w-full mb-3 p-3 border rounded-xl">
+<input id="stuMother" placeholder="Mother Name" class="w-full mb-3 p-3 border rounded-xl">
+
+<input id="stuDistrict" placeholder="District" class="w-full mb-3 p-3 border rounded-xl">
+<input id="stuAddress" placeholder="Address" class="w-full mb-3 p-3 border rounded-xl">
+<input id="stuState" placeholder="State" class="w-full mb-3 p-3 border rounded-xl">
+<input id="stuPin" placeholder="PIN" class="w-full mb-3 p-3 border rounded-xl">
+
+<input id="stuEmergency" placeholder="Emergency Contact" class="w-full mb-3 p-3 border rounded-xl">
+<input id="stuBlood" placeholder="Blood Group" class="w-full mb-3 p-3 border rounded-xl">
+
+<input id="stuPassword" type="password" placeholder="Password" class="w-full mb-4 p-3 border rounded-xl">
+
+<button onclick="registerStudent()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold">
+Register
+</button>
+
+</section>
+<section id="studentDashboard" style="display:none" class="space-y-10 mt-10">
+
+<!-- STUDENT ID CARD -->
+
+<div id="studentIdCard"
+class="max-w-2xl mx-auto bg-white p-6 rounded-[4rem] shadow-xl border border-slate-100">
+</div>
+<div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+<!-- Attendance Card -->
+<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow text-center">
+
+<p class="text-sm text-slate-500">Attendance</p>
+
+<h2 id="dashAttendance"
+class="text-3xl font-black text-blue-600 mt-2">
+--
+</h2>
+
+<p class="text-xs text-slate-400 mt-1">Overall Percentage</p>
+
+</div>
+
+
+<!-- Activity Card -->
+<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow text-center">
+
+<p class="text-sm text-slate-500">Activity Points</p>
+
+<h2 id="dashActivity"
+class="text-3xl font-black text-purple-600 mt-2">
+--
+</h2>
+
+<p class="text-xs text-slate-400 mt-1">Total Points Earned</p>
+
+</div>
+
+
+<!-- Marks Card -->
+<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow text-center">
+
+<p class="text-sm text-slate-500">Average Marks</p>
+
+<h2 id="dashMarks"
+class="text-3xl font-black text-green-600 mt-2">
+--
+</h2>
+
+<p class="text-xs text-slate-400 mt-1">Internal + Lab Average</p>
+
+</div>
+
+</div>
+<!-- ACADEMIC OVERVIEW -->
+
+<div
+class="bg-gradient-to-br from-blue-600 to-purple-700 p-8 rounded-[2.5rem] text-white shadow-2xl shadow-purple-200 max-w-4xl mx-auto">
+
+<h2 class="text-3xl font-black mb-6 text-center">
+Academic Overview
+</h2>
+
+<!-- PROFILE BUTTONS -->
+
+<div class="flex flex-wrap justify-center gap-3 mb-6">
+
+<button onclick="toggleStudentProfile('academic')"
+class="bg-white/20 backdrop-blur-md border border-white/30 px-6 py-2 rounded-xl font-bold hover:bg-white/30 transition">
+Academic
+</button>
+
+<button onclick="toggleStudentProfile('personal')"
+class="bg-white/20 backdrop-blur-md border border-white/30 px-6 py-2 rounded-xl font-bold hover:bg-white/30 transition">
+Personal
+</button>
+
+<button onclick="toggleStudentProfile('emergency')"
+class="bg-white/20 backdrop-blur-md border border-white/30 px-6 py-2 rounded-xl font-bold hover:bg-white/30 transition">
+Emergency
+</button>
+
+</div>
+
+<!-- PROFILE BOX -->
+
+<div id="studentProfileBox"
+class="hidden bg-white/20 backdrop-blur-md rounded-xl p-6 text-sm max-h-60 overflow-y-auto">
+</div>
+
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+<!-- ATTENDANCE -->
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow">
+
+<h3 class="text-lg font-black mb-4">📅 Attendance</h3>
+
+<div class="grid md:grid-cols-3 gap-3 mb-3">
+
+<input id="attDateFilter"
+type="date"
+class="border px-3 py-2 rounded-lg text-sm">
+
+<input id="attPeriodFilter"
+placeholder="Period (P1 / P2)"
+class="border px-3 py-2 rounded-lg text-sm">
+
+<input id="attSubjectFilter"
+placeholder="Subject"
+class="border px-3 py-2 rounded-lg text-sm">
+
+</div>
+
+<div class="flex flex-wrap gap-2 mb-3">
+
+<select id="attViewType"
+class="border px-3 py-2 rounded-lg text-sm">
+<option value="overall">Overall</option>
+<option value="monthly">Monthly</option>
+<option value="daily">Daily</option>
+</select>
+
+<input type="date"
+id="attViewDate"
+class="border px-3 py-2 rounded-lg text-sm">
+
+<button onclick="viewMyAttendance()"
+class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm">
+View
+</button>
+
+<button onclick="filterMyAttendance()"
+class="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm">
+Filter
+</button>
+
+<button onclick="exportAttendancePDF()"
+class="bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm">
+Export
+</button>
+
+</div>
+
+<div id="attendanceOutput"
+class="bg-slate-50 border rounded-xl p-4 text-sm"></div>
+
+</div>
+
+<!-- ACTIVITY -->
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow">
+
+<h3 class="text-lg font-black mb-4">⚡ Activity Points</h3>
+
+<div class="flex flex-wrap gap-2 mb-3">
+
+<select id="activityViewType"
+class="border px-3 py-2 rounded-lg text-sm">
+<option value="overall">Overall</option>
+<option value="monthly">Monthly</option>
+<option value="daily">Daily</option>
+</select>
+
+<input type="date"
+id="activityViewDate"
+class="border px-3 py-2 rounded-lg text-sm">
+
+<button onclick="viewMyActivity()"
+class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm">
+View
+</button>
+
+<button onclick="filterMyActivity()"
+class="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm">
+Filter
+</button>
+
+<button onclick="exportActivityPDF()"
+class="bg-amber-500 text-white px-4 py-2 rounded-lg text-sm">
+Export
+</button>
+
+</div>
+
+<div id="activityOutput"
+class="bg-slate-50 border rounded-xl p-4 text-sm"></div>
+
+</div>
+
+<!-- MARKS -->
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow">
+
+<h3 class="text-lg font-black mb-4">📊 Marks</h3>
+
+<div class="flex flex-wrap gap-2 mb-3">
+
+<select id="marksViewType"
+class="border px-3 py-2 rounded-lg text-sm">
+<option value="overall">Overall</option>
+<option value="monthly">Monthly</option>
+<option value="daily">Daily</option>
+</select>
+
+<input type="date"
+id="marksViewDate"
+class="border px-3 py-2 rounded-lg text-sm">
+
+<button onclick="viewMyMarks()"
+class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm">
+View
+</button>
+
+<button onclick="filterMyMarks()"
+class="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm">
+Filter
+</button>
+
+<button onclick="exportMarksPDF()"
+class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm">
+Export
+</button>
+
+</div>
+
+<div id="marksOutput"
+class="bg-slate-50 border rounded-xl p-4 text-sm"></div>
+
+</div>
+
+<!-- NOTES -->
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow">
+<h3 class="text-xl font-black mb-4">🚀 Skills</h3>
+
+<input id="skillInput"
+class="w-full border p-3 rounded-xl mb-4"
+placeholder="Add Skill">
+
+<button onclick="addSkill()" class="bg-purple-600 text-white px-4 py-2 rounded-xl">
+Add
+</button>
+
+<button onclick="loadSkills()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+View
+</button>
+
+<button onclick="exportSkillsPDF()" class="bg-pink-500 text-white px-4 py-2 rounded-xl">
+Export
+</button>
+
+<div id="skillsList" class="mt-4"></div>
+
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">📝 Notes</h3>
+
+<select id="noteCategory"
+class="w-full border p-3 rounded-xl mb-4">
+
+<option>Academic</option>
+<option>Sports</option>
+<option>Event</option>
+<option>Fund</option>
+
+</select>
+
+<textarea id="noteText"
+class="w-full border p-3 rounded-xl mb-4"
+placeholder="Write note..."></textarea>
+
+<button onclick="addNote()" class="bg-pink-600 text-white px-4 py-2 rounded-xl">
+Save
+</button>
+
+<button onclick="loadNotes()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+View
+</button>
+
+<button onclick="exportNotesPDF()" class="bg-purple-500 text-white px-4 py-2 rounded-xl">
+Export
+</button>
+
+<div id="notesList" class="mt-4"></div>
+
+</div>
+
+
+<!-- PATTERN GAME -->
+
+<div class="bg-slate-900 p-10 rounded-3xl text-center text-white">
+
+<p id="focusStatus">Ready?</p>
+
+<h1 id="focusTarget" class="text-6xl my-6">—</h1>
+
+<button onclick="startPatternGame()" class="bg-cyan-500 px-8 py-3 rounded-xl">
+Start Game
+</button>
+
+<div id="patternInputs" class="grid grid-cols-3 gap-4 mt-8">
+
+<button onclick="inputPattern(1)">1</button>
+<button onclick="inputPattern(2)">2</button>
+<button onclick="inputPattern(3)">3</button>
+<button onclick="inputPattern(4)">4</button>
+<button onclick="inputPattern(5)">5</button>
+<button onclick="inputPattern(6)">6</button>
+<button onclick="inputPattern(7)">7</button>
+<button onclick="inputPattern(8)">8</button>
+<button onclick="inputPattern(9)">9</button>
+
+</div>
+</div>
+
+</div>
+
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">📢 Notice Board</h3>
+
+<select id="filterDept"
+onchange="applyNoticeFilters()"
+class="w-full border p-3 rounded-xl mb-4">
+
+<option value="">All Departments</option>
+<option>Computer</option>
+<option>Civil</option>
+
+</select>
+
+<select id="filterCategory"
+onchange="applyNoticeFilters()"
+class="w-full border p-3 rounded-xl mb-4">
+
+<option value="">All Categories</option>
+<option>Exam</option>
+<option>Event</option>
+<option>Urgent</option>
+<option>Circular</option>
+<option>Admin</option>
+
+</select>
+
+<div id="noticeBoard"></div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer class="text-center py-10 text-xs text-gray-400">
+© 2026 CAMPAXIS
+</footer>
+
+<script src="api.js"></script>
+<script src="campaxis.js"></script>
+<script src="assets/js/jspdf.umd.min.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>CAMPAXIS – Teacher Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animations.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config={
+theme:{
+extend:{
+fontFamily:{sans:['Inter','system-ui','sans-serif']},
+colors:{
+vibrant:{
+blue:'#3b82f6',
+purple:'#8b5cf6',
+pink:'#ec4899'
+}
+}
+}
+}
+}
+</script>
+</head>
+
+<body class="bg-[#fcfcff] text-slate-900 min-h-screen"
+data-page="teacher"
+onload="loadNoticeBoard()">
+
+<!-- BACKGROUND -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-100/50 rounded-full blur-[120px] -mr-48 -mt-48"></div>
+<div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-100/50 rounded-full blur-[120px] -ml-48 -mb-48"></div>
+</div>
+
+<!-- HEADER -->
+<header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+
+<a href="index.html" class="flex items-center gap-2 no-underline">
+
+<img src="camplogo.svg" class="w-8 h-8">
+
+<span class="text-xl font-black tracking-tight bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+CAMPAXIS
+</span>
+
+</a>
+
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+
+<span class="text-xs font-bold uppercase tracking-widest text-slate-400">
+Teacher Portal
+</span>
+
+</div>
+
+</div>
+</header>
+
+
+<main class="max-w-7xl mx-auto px-6 py-12 space-y-10">
+
+<!-- LOGIN -->
+<section id="teacherLoginBox"
+class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-purple-100 max-w-md mx-auto">
+<div class="text-center mb-8">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-purple-200">
+<span class="text-3xl">👨‍🏫</span>
+</div>
+<h2 class="text-3xl font-black tracking-tight text-slate-900">Welcome Back</h2>
+<p class="text-slate-500 font-medium mt-1">Sign in to your teacher dashboard</p>
+</div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">Teacher ID</label>
+<input id="teacherLoginId"
+class="w-full bg-slate-50 border border-slate-100 px-5 py-4 rounded-2xl mb-4"
+placeholder="Enter your ID">
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">Password</label>
+<input id="teacherLoginPassword"
+type="password"
+class="w-full bg-slate-50 border border-slate-100 px-5 py-4 rounded-2xl mb-4"
+placeholder="••••••••">
+
+<button onclick="teacherLogin(event)"
+class="w-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white py-4 rounded-2xl font-bold shadow-xl">
+Login
+</button>
+
+<button class="text-purple-600 mt-6 w-full font-bold"
+onclick="toggleTeacherRegister()">
+New Teacher? Register Here!
+</button>
+
+<button class="text-slate-400 text-sm w-full mt-2"
+onclick="resetTeacherPassword()">
+Forgot ID / Password?
+</button>
+
+</section>
+
+
+<!-- REGISTER -->
+<section id="teacherRegisterBox"
+class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-xl max-w-md mx-auto"
+style="display:none">
+
+<input id="teacherId" placeholder="Teacher ID" class="w-full border p-3 rounded-xl mb-3">
+<input id="teacherName" placeholder="Name" class="w-full border p-3 rounded-xl mb-3">
+<input id="teacherDept" placeholder="Department" class="w-full border p-3 rounded-xl mb-3">
+<input id="teacherRole" placeholder="Role" class="w-full border p-3 rounded-xl mb-3">
+<input id="teacherQual" placeholder="Qualification" class="w-full border p-3 rounded-xl mb-3">
+<input id="teacherEmergency" placeholder="Emergency Contact" class="w-full border p-3 rounded-xl mb-3">
+<input id="teacherBlood" placeholder="Blood Group" class="w-full border p-3 rounded-xl mb-3">
+
+<input id="teacherPassword"
+type="password"
+placeholder="Password"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="registerTeacher()"
+class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold">
+Register
+</button>
+
+</section>
+
+
+<!-- DASHBOARD -->
+<section id="teacherDashboard"
+style="display:none"
+class="space-y-10">
+
+
+<div id="teacherIdCard"
+class="w-fit mx-auto bg-white px-8 py-4 rounded-full shadow-xl border border-slate-100"></div>
+<!-- ACADEMIC OVERVIEW -->
+<div
+class="bg-gradient-to-br from-blue-600 to-purple-700 p-8 rounded-[2.5rem] text-white shadow-2xl shadow-purple-200 max-w-4xl mx-auto">
+
+<h2 class="text-3xl font-black mb-6 text-center">
+My Profile
+</h2>
+
+<!-- PROFILE BUTTONS -->
+
+<div class="flex flex-wrap justify-center gap-3 mb-6">
+
+<button onclick="toggleTeacherProfile('academic')" class="bg-white/20 backdrop-blur-md border border-white/30 px-6 py-2 rounded-xl font-bold hover:bg-white/30 transition">Academic</button>
+
+<button onclick="toggleTeacherProfile('emergency')" class="bg-white/20 backdrop-blur-md border border-white/30 px-6 py-2 rounded-xl font-bold hover:bg-white/30 transition">Emergency</button>
+
+</div>
+
+<!-- PROFILE BOX -->
+
+<div id="teacherProfileBox"
+class="hidden bg-white/20 backdrop-blur-md rounded-xl p-6 text-sm max-h-60 overflow-y-auto">
+</div>
+
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+
+
+<!-- ADMIN PANEL -->
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">Admin Portal</h3>
+
+<input id="adminId" placeholder="Teacher ID" class="w-full border p-3 rounded-xl mb-3">
+
+<input id="adminPass" type="password" placeholder="Password" class="w-full border p-3 rounded-xl mb-3">
+
+<button onclick="adminLogin()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+Login as Admin
+</button>
+
+<div id="adminPanel" style="display:none" class="mt-6">
+
+<div style="margin-bottom:10px;">
+
+<input id="searchStudent" placeholder="🔍 Enter Register Number" style="padding:6px; border-radius:6px;">
+<button onclick="filterStudents()" style="padding:6px 10px; margin-left:5px;"> 🔎 Search </button>
+<button onclick="resetStudentSearch()" style="padding:6px 10px; margin-left:5px;"> ♻ Reset </button>
+</div>
+<h4 class="font-bold mb-2">Registered Students</h4>
+
+<div id="adminStudents"></div>
+
+<h4 class="font-bold mt-6 mb-2">Registered Teachers</h4>
+
+<div id="adminTeachers"></div>
+
+</div>
+
+</div>
+
+
+<!-- BULK Attendance-->
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">📅 Bulk Attendance (Class-wise)</h3>
+
+<select id="bulkAttDept" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Department</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="bulkAttSem" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="bulkAttBatch" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<input id="bulkAttSubject" placeholder="Subject"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="bulkAttDate" type="date"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="bulkAttPeriod" placeholder="Period (P1 / P2)"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="loadBulkAttendance()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+Load Class
+</button>
+
+<div id="bulkAttendanceTable" class="mt-4"></div>
+
+<button onclick="saveBulkAttendance()" class="bg-purple-600 text-white px-4 py-2 rounded-xl mt-4">
+Save Attendance
+</button>
+
+<button onclick="exportBulkAttendanceXLSX()" class="bg-blue-500 text-white px-4 py-2 rounded-xl mt-4">
+Export (.xlsx)
+</button>
+
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">✏️ Edit / Delete Attendance</h3>
+
+<select id="editAttDept" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Department</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="editAttSem" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="editAttBatch" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<input id="editAttDate" type="date"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="editAttPeriod" placeholder="Period (P1 / P2)"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="loadEditableAttendance()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+Load Records
+</button>
+
+<button onclick="deleteFilteredAttendance()" class="bg-red-500 text-white px-4 py-2 rounded-xl">
+Delete Records
+</button>
+
+<div id="editAttendanceTable" class="mt-4"></div>
+
+<button onclick="saveEditedAttendance()" class="bg-purple-600 text-white px-4 py-2 rounded-xl mt-4">
+Save Changes
+</button>
+
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+<!--Bulk Activity-->
+
+<h3 class="text-xl font-black mb-4">⚡ Bulk Activity Points</h3>
+
+<select id="bulkActDept" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Department</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="bulkActSem" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="bulkActBatch" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<input id="bulkActType" placeholder="Activity Type"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="bulkActDate" type="date"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="loadBulkActivity()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+Load Class
+</button>
+
+<div id="bulkActivityTable" class="mt-4"></div>
+
+<button onclick="saveBulkActivity()" class="bg-purple-600 text-white px-4 py-2 rounded-xl mt-4">
+Save Activity
+</button>
+
+<button onclick="exportBulkActivityXLSX()" class="bg-blue-500 text-white px-4 py-2 rounded-xl mt-4">
+Export (.xlsx)
+</button>
+
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">✏️ Edit / Delete Activity</h3>
+
+<select id="editActDept" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Department</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="editActSem" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="editActBatch" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<input id="editActDate" type="date"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="loadEditableActivity()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+Load Records
+</button>
+
+<button onclick="deleteFilteredActivity()" class="bg-red-500 text-white px-4 py-2 rounded-xl">
+Delete Records
+</button>
+
+<div id="editActivityTable" class="mt-4"></div>
+
+<button onclick="saveEditedActivity()" class="bg-purple-600 text-white px-4 py-2 rounded-xl mt-4">
+Save Changes
+</button>
+
+</div>
+<!--Bulk Marks-->
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">📊 Bulk Marks Entry</h3>
+
+<select id="bulkMarkDept" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Department</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="bulkMarkSem" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="bulkMarkBatch" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<input id="bulkMarkSubject" placeholder="Subject"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="loadBulkMarks()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+Load Class
+</button>
+
+<div id="bulkMarksTable" class="mt-4"></div>
+
+<button onclick="saveBulkMarks()" class="bg-purple-600 text-white px-4 py-2 rounded-xl mt-4">
+Save Marks
+</button>
+
+<button onclick="exportBulkMarksXLSX()" class="bg-blue-500 text-white px-4 py-2 rounded-xl mt-4">
+Export (.xlsx)
+</button>
+
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">✏️ Edit / Delete Marks</h3>
+
+<select id="editMarkDept" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Department</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="editMarkSem" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="editMarkBatch" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<input id="editMarkSubject"
+placeholder="Subject"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="loadEditableMarks()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+Load Records
+</button>
+
+<button onclick="deleteFilteredBulkMarks()" class="bg-red-500 text-white px-4 py-2 rounded-xl">
+Delete Records
+</button>
+
+<div id="editMarksTable" class="mt-4"></div>
+
+<button onclick="saveEditedBulkMarks()" class="bg-purple-600 text-white px-4 py-2 rounded-xl mt-4">
+Save Changes
+</button>
+
+</div>
+<!--Individual Attendance-->
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">📅 Add Attendance Individually?</h3>
+
+<select id="fAttDept" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Department</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="fAttSem" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="fAttBatch" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<input id="attRegNo" placeholder="Register No"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="attSubject" placeholder="Subject"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="attDate" type="date"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="attPeriod" placeholder="Period (P1 / P2)"
+class="w-full border p-3 rounded-xl mb-3">
+
+<select id="attStatus" class="w-full border p-3 rounded-xl mb-4">
+<option>Present</option>
+<option>Absent</option>
+</select>
+
+<button onclick="addAttendance()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+Add Attendance
+</button>
+
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">🔎 View / Filter Individual Attendance?</h3>
+
+<input id="fAttDate" type="date"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="fAttPeriod"
+placeholder="Period"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="showFilteredAttendance()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">Filter</button>
+
+<button onclick="viewTodayAttendance()" class="bg-purple-600 text-white px-4 py-2 rounded-xl">Today</button>
+
+<button onclick="viewWholeClassAttendance()" class="bg-blue-500 text-white px-4 py-2 rounded-xl">Whole Class</button>
+
+<button onclick="viewPeriodAttendance()" class="bg-emerald-500 text-white px-4 py-2 rounded-xl">Period</button>
+
+<button onclick="exportAttendanceXLSX()" class="bg-pink-600 text-white px-4 py-2 rounded-xl">Export</button>
+
+<div id="attendanceView" class="mt-4"></div>
+<div id="attendanceTable" class="mt-4"></div>
+
+
+</div>
+<!--Individual Activity points-->
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">⚡ Add Activity Point Individually></h3>
+
+<select id="fActDept" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Department</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="fActSem" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="fActBatch" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<input id="actRegNo" placeholder="Register No"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="actType" placeholder="Activity Type"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="actPoints" type="number"
+placeholder="Points"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="actDate" type="date"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="addActivityPoint()" class="bg-purple-600 text-white px-4 py-2 rounded-xl">
+Add Activity
+</button>
+
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">🔎 View / Filter Activity Individually?</h3>
+
+<input id="fActRegNo" placeholder="Register No"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="fActDate" type="date"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="showFilteredActivity()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">Filter</button>
+
+<button onclick="viewClassActivity()" class="bg-purple-600 text-white px-4 py-2 rounded-xl">Whole Class</button>
+
+<button onclick="viewStudentActivity()" class="bg-blue-500 text-white px-4 py-2 rounded-xl">Single Student</button>
+
+<button onclick="viewActivityByDate()" class="bg-emerald-500 text-white px-4 py-2 rounded-xl">Date-wise</button>
+
+<button onclick="exportActivityXLSX()" class="bg-pink-600 text-white px-4 py-2 rounded-xl">Export</button>
+
+<div id="activityView" class="mt-4"></div>
+<div id="activityTable" class="mt-4"></div>
+
+
+</div>
+<!--Individual Marks-->
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">📊 Add Marks Individually?</h3>
+
+<select id="fMarkDept" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Department</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="fMarkSem" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Semester</option>
+<option>S1</option>
+<option>S2</option>
+<option>S3</option>
+<option>S4</option>
+</select>
+
+<select id="fMarkBatch" class="w-full border p-3 rounded-xl mb-3">
+<option value="">Batch</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select>
+
+<input id="markRegNo"
+placeholder="Register No"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="markSubject"
+placeholder="Subject"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="markInternal"
+type="number"
+placeholder="Internal Marks"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="markLab"
+type="number"
+placeholder="Lab Marks"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="markTotal"
+type="number"
+placeholder="Total Marks"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="addMarks()" class="bg-blue-500 text-white px-4 py-2 rounded-xl">
+Save Marks
+</button>
+</div>
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">🔎 View / Filter Marks Individually?</h3>
+
+<input id="fMarkRegNo"
+placeholder="Register No"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="fMarkSubject"
+placeholder="Subject"
+class="w-full border p-3 rounded-xl mb-4">
+
+<button onclick="showFilteredMarks()" class="bg-slate-900 text-white px-4 py-2 rounded-xl">
+Filter
+</button>
+
+<button onclick="viewClassMarks()" class="bg-purple-600 text-white px-4 py-2 rounded-xl">
+Whole Class
+</button>
+
+<button onclick="viewSubjectMarks()" class="bg-blue-500 text-white px-4 py-2 rounded-xl">
+Subject-wise
+</button>
+
+<button onclick="viewStudentMarks()" class="bg-emerald-500 text-white px-4 py-2 rounded-xl">
+Single Student
+</button>
+
+<button onclick="exportMarksXLSX()" class="bg-pink-600 text-white px-4 py-2 rounded-xl">
+Export (.xlsx)
+</button>
+
+<div id="marksView" class="mt-4"></div>
+<div id="marksTable" class="mt-4"></div>
+</div>
+
+<!-- NOTICE MANAGEMENT -->
+
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">Publish Notice</h3>
+
+<input id="noticeTitle" placeholder="Title" class="w-full border p-3 rounded-xl mb-3">
+
+<textarea id="noticeContent" placeholder="Content" class="w-full border p-3 rounded-xl mb-3"></textarea>
+
+<select id="noticeCategory" class="w-full border p-3 rounded-xl mb-3">
+<option>Exam</option>
+<option>Event</option>
+<option>Urgent</option>
+<option>Circular</option>
+<option>Admin</option>
+</select>
+
+<select id="noticeDept" class="w-full border p-3 rounded-xl mb-3">
+<option>All</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="noticePriority" class="w-full border p-3 rounded-xl mb-3">
+<option value="1">Low</option>
+<option value="2">Medium</option>
+<option value="3">High</option>
+</select>
+
+<button onclick="addCampusNotice('Teacher')" class="bg-pink-600 text-white px-4 py-2 rounded-xl">
+Publish
+</button>
+
+<button onclick="saveEditedNotice()" class="bg-purple-600 text-white px-4 py-2 rounded-xl">
+Save Changes
+</button>
+
+</div>
+
+
+<!-- NOTICE BOARD -->
+
+<div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl">
+
+<h3 class="text-xl font-black mb-4">Notice Board</h3>
+
+<select id="filterDept" onchange="applyNoticeFilters()" class="w-full border p-3 rounded-xl mb-3">
+<option value="">All Departments</option>
+<option>Computer</option>
+<option>Civil</option>
+</select>
+
+<select id="filterCategory" onchange="applyNoticeFilters()" class="w-full border p-3 rounded-xl mb-3">
+<option value="">All Categories</option>
+<option>Exam</option>
+<option>Event</option>
+<option>Urgent</option>
+<option>Circular</option>
+<option>Admin</option>
+</select>
+
+<div id="noticeBoard"></div>
+
+</div>
+
+</section>
+
+
+</main>
+
+<footer class="text-center py-10 text-xs text-gray-400">
+© 2026 CAMPAXIS
+</footer>
+
+<script src="api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="campaxis.js"></script>
+<script src="campaxis-teacher.js"></script>
+<script src="teacher-individual.js"></script>
+
+
+<script src="assets/js/xlsx.full.min.js"></script>
+
+</body>
+</html>

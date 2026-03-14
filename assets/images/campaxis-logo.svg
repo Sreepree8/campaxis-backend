@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="360" viewBox="0 0 300 360">
+
+  <circle cx="150" cy="140" r="120" fill="white" stroke="#0A66C2" stroke-width="10"/>
+
+  <line x1="60" y1="140" x2="240" y2="140" stroke="#0A66C2" stroke-width="8"/>
+
+  <line x1="150" y1="60" x2="150" y2="220" stroke="#0A66C2" stroke-width="8"/>
+
+  <circle cx="150" cy="140" r="14" fill="#0A66C2"/>
+
+  <text x="150" y="320" text-anchor="middle"
+        font-size="32"
+        font-family="Arial, Helvetica, sans-serif"
+        fill="#0A66C2"
+        font-weight="bold">
+    CAMPAXIS
+  </text>
+
+</svg>

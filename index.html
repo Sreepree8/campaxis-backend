@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>CAMPAXIS – Smart Campus Orchestration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+            },
+            vibrant: {
+              blue: '#3b82f6',
+              purple: '#8b5cf6',
+              pink: '#ec4899',
+            }
+          },
+          backgroundImage: {
+            'gradient-primary': 'linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899)',
+            'gradient-startup': 'linear-gradient(to bottom right, #eef2ff, #ffffff, #f5f3ff)',
+          },
+          boxShadow: {
+            'vibrant': '0 20px 25px -5px rgba(139, 92, 246, 0.1), 0 10px 10px -5px rgba(139, 92, 246, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-startup min-h-screen text-slate-900 selection:bg-purple-100" onload="checkUrgentAlerts();">
+  <!-- VIBRANT BACKGROUND BLOBS -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div
+      class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-400 mix-blend-multiply filter blur-[120px] opacity-20 animate-blob">
+    </div>
+    <div
+      class="absolute top-[10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-purple-400 mix-blend-multiply filter blur-[120px] opacity-20 animate-blob animation-delay-2000">
+    </div>
+    <div
+      class="absolute bottom-[-10%] left-[20%] w-[600px] h-[600px] rounded-full bg-pink-300 mix-blend-multiply filter blur-[120px] opacity-20 animate-blob animation-delay-4000">
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="camplogo.svg" class="w-10 h-10 shadow-lg p-1.5 bg-white rounded-xl" />
+        <span
+          class="text-2xl font-black tracking-tight bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">CAMPAXIS</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#noticeBoard"
+          class="text-sm font-semibold text-slate-600 hover:text-purple-600 transition-colors">Notice Board</a>
+        <a href="general.html"
+          class="text-sm font-semibold text-slate-600 hover:text-purple-600 transition-colors">Resources</a>
+        <a href="student.html"
+          class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-lg shadow-purple-200 hover:scale-105 active:scale-95 transition-all">Student
+          Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="relative px-6 pt-24 pb-20 text-center overflow-hidden">
+    <div class="max-w-4xl mx-auto">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-purple-600 text-xs font-bold uppercase tracking-widest mb-6 animate-fade-in">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
+        </span>
+        Empowering Campus Intelligence
+      </div>
+      <h1 class="text-6xl md:text-7xl font-black tracking-tight text-slate-900 leading-[1.1] mb-8">
+        The Smart <span
+          class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">Axis</span>
+        for <br />
+        <span class="underline decoration-purple-200 underline-offset-8">Modern</span> Campuses.
+      </h1>
+      <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
+        Streamline your academic life with CAMPAXIS. Attendance, marks, skills, and communication—all synchronized in
+        one vibrant, intelligent platform.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="student.html"
+          class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white px-10 py-4 rounded-2xl text-lg font-bold shadow-2xl shadow-purple-200 hover:scale-105 active:scale-95 transition-all group">
+          Get Started <span class="inline-block transition-transform group-hover:translate-x-1 ml-1">→</span>
+        </a>
+        <a href="#roles"
+          class="bg-white text-slate-900 border border-slate-200 px-10 py-4 rounded-2xl text-lg font-bold shadow-xl shadow-slate-200/50 hover:bg-slate-50 transition-all">
+          Explore Roles
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 pb-32">
+
+    <!-- ROLES GRID -->
+    <section id="roles" class="py-20">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-black tracking-tight text-slate-900 mb-4">Choose Your Path</h2>
+        <p class="text-slate-500 font-medium">Tailored interfaces for every member of the campus community.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
+        <!-- STUDENT -->
+        <a href="student.html"
+          class="group relative overflow-hidden bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-blue-200/50 hover:scale-[1.02] transition-all duration-300 no-underline">
+          <div
+            class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full -mr-10 -mt-10 group-hover:bg-blue-100 transition-colors">
+          </div>
+          <div
+            class="relative w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center rounded-2xl mb-6 shadow-lg shadow-blue-200">
+            <span class="text-2xl text-white">🎓</span>
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-2">Student Portal</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-6 italic">Track attendance, manage marks, and showcase
+            your skills to the world.</p>
+          <div class="flex items-center text-blue-600 font-bold text-sm uppercase tracking-wider">
+            Access Dashboard <span class="ml-2 transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
+
+        <!-- TEACHER -->
+        <a href="teacher.html"
+          class="group relative overflow-hidden bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-purple-200/50 hover:scale-[1.02] transition-all duration-300 no-underline">
+          <div
+            class="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-full -mr-10 -mt-10 group-hover:bg-purple-100 transition-colors">
+          </div>
+          <div
+            class="relative w-14 h-14 bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center rounded-2xl mb-6 shadow-lg shadow-purple-200">
+            <span class="text-2xl text-white">👨‍🏫</span>
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-2">Teacher Portal</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-6 italic">Manage classes, grade students, and publish
+            announcements with ease.</p>
+          <div class="flex items-center text-purple-600 font-bold text-sm uppercase tracking-wider">
+            Manage Campus <span class="ml-2 transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
+
+        <!-- GENERAL -->
+        <a href="general.html"
+          class="group relative overflow-hidden bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-emerald-200/50 hover:scale-[1.02] transition-all duration-300 no-underline">
+          <div
+            class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-full -mr-10 -mt-10 group-hover:bg-emerald-100 transition-colors">
+          </div>
+          <div
+            class="relative w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center rounded-2xl mb-6 shadow-lg shadow-emerald-200">
+            <span class="text-2xl text-white">🌐</span>
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-2">General Info</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-6 italic">Stay updated with college news, resources, and
+            public announcements.</p>
+          <div class="flex items-center text-emerald-600 font-bold text-sm uppercase tracking-wider">
+            Browse Info <span class="ml-2 transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
+
+
+    </section>
+
+    <!-- NOTICE BOARD SECTION -->
+    <section id="noticeBoardSection" class="pt-24 pb-12 border-t border-slate-200">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <h2 class="text-4xl font-black tracking-tight text-slate-900 mb-4">Notice Board</h2>
+          <p class="text-slate-500 font-medium">Internal communications and urgent circulars.</p>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <select id="filterDept" onchange="loadNoticeBoard({ department: this.value })"
+            class="bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 outline-none focus:ring-4 focus:ring-purple-100 transition-all cursor-pointer">
+            <option value="">All Departments</option>
+            <option value="Computer">Computer</option>
+            <option value="Civil">Civil</option>
+          </select>
+
+          <select id="filterCategory" onchange="loadNoticeBoard({ category: this.value })"
+            class="bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 outline-none focus:ring-4 focus:ring-purple-100 transition-all cursor-pointer">
+            <option value="">All Categories</option>
+            <option value="Exam">Exam</option>
+            <option value="Event">Event</option>
+            <option value="Urgent">Urgent</option>
+            <option value="Circular">Circular</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="noticeBoard" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Notices populated by campaxis.js -->
+        <div class="col-span-full py-20 text-center animate-pulse text-slate-400 font-medium italic">
+          Fetching latest updates from the campus network...
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-100 pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16">
+      <div class="col-span-2">
+        <div class="flex items-center gap-3 mb-6">
+          <img src="camplogo.svg" class="w-8 h-8 opacity-50 grayscale" />
+          <span class="text-xl font-black text-slate-400 tracking-tight uppercase">CAMPAXIS</span>
+        </div>
+        <p class="text-slate-500 text-sm leading-relaxed max-w-sm italic">
+          CAMPAXIS is the authoritative campus management orchestrator. Built for students, powered by teachers, and
+          governed by administrative excellence.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 mb-6">Quick Links</h4>
+        <ul class="space-y-4 text-sm font-medium text-slate-500">
+          <li><a href="general.html" class="hover:text-purple-600 transition-colors">College Info</a></li>
+          <li><a href="#" class="hover:text-purple-600 transition-colors">Help Center</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 mb-6">Connect</h4>
+        <ul class="space-y-4 text-sm font-medium text-slate-500">
+          <li><a href="#" class="hover:text-purple-600 transition-colors">Twitter</a></li>
+          <li><a href="#" class="hover:text-purple-600 transition-colors">LinkedIn</a></li>
+          <li><a href="#" class="hover:text-purple-600 transition-colors">Engineering Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div
+      class="max-w-7xl mx-auto px-6 pt-10 border-t border-slate-50 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-xs font-semibold text-slate-400">© 2026 CAMPAXIS • The Smart Axis of Campus Life</p>
+      <div class="flex gap-6 text-[10px] font-black uppercase tracking-tighter text-slate-300">
+        <span>Built with ❤️ in India</span>
+        <span>•</span>
+        <span>Security Verified</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="campaxis.js"></script>
+  <script src="effects.js"></script>
+</body>
+
+</html>
