@@ -29,9 +29,13 @@ const app = express();
 
 // ── CORS ─────────────────────────────────────────────────────────────
 app.use(cors({
-    origin: "*",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization", "X-Admin-Password"]
+  origin: [
+    "http://localhost:3000",
+    "https://campaxisofficial.web.app"
+  ],
+  credentials: true,
+  methods: ['GET','POST','PUT','DELETE'],
+  allowedHeaders: ['Content-Type','Authorization','X-Admin-Password']
 }));
 
 // ── BODY PARSING ──────────────────────────────────────────────────────
