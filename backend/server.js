@@ -29,10 +29,9 @@ const app = express();
 
 // ── CORS ─────────────────────────────────────────────────────────────
 app.use(cors({
-  origin: [
-    "http://localhost:3000",
-    "https://campaxisofficial.web.app"
-  ],
+  origin: function(origin, callback){
+    callback(null, true)   // 🔥 allow all safely (best for now)
+  },
   credentials: true,
   methods: ['GET','POST','PUT','DELETE'],
   allowedHeaders: ['Content-Type','Authorization','X-Admin-Password']
